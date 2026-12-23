@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Ultralytics output
+runs/
+
+# Personal data: annotated output of the last processed card, and the unredacted sample
+/d2.jpg
+/sample.png
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
