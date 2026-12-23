@@ -134,7 +134,7 @@ OCR_Egyptian_ID/
 ## Limitations
 
 - Only the front of the card is processed.
-- The national ID must be readable. If its digits are not detected, the app shows an error instead of partial results.
+- Birth date, governorate and gender need a readable national ID. If its 14 digits are not all detected, the app shows a warning and returns the other fields.
 - The app does not verify that a card is genuine.
 - OCR runs on the CPU by default. Set `gpu=True` in `utils.py` to use a CUDA GPU.
 

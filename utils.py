@@ -1,6 +1,7 @@
 from ultralytics import YOLO
 import cv2
 import re
+from datetime import date
 import easyocr
 
 # Initialize EasyOCR reader (this should be done once for efficiency)
@@ -101,11 +102,21 @@ def process_image(cropped_image):
     print(f"Address: {address}")
     print(f"Serial: {serial}")
 
-    decoded_info = decode_egyptian_id(nid)
+    # An unreadable national ID should not discard the fields that were read
+    try:
+        decoded_info = decode_egyptian_id(nid)
+    except ValueError as e:
+        print(f"Could not decode national ID: {e}")
+        decoded_info = {"Birth Date": "", "Governorate": "", "Gender": ""}
+
     return (first_name, second_name, merged_name, nid, address, decoded_info["Birth Date"], decoded_info["Governorate"], decoded_info["Gender"])
 
 # Function to decode the Egyptian ID number
+# Raises ValueError if the number is incomplete or its birth date is not valid
 def decode_egyptian_id(id_number):
+    if not re.fullmatch(r'[0-9]{14}', id_number):
+        raise ValueError(f"Expected 14 digits, got {len(id_number)}")
+
     governorates = {
         '01': 'Cairo',
         '02': 'Alexandria',
@@ -155,7 +166,7 @@ def decode_egyptian_id(id_number):
 
     gender = "Male" if gender_code % 2 != 0 else "Female"
     governorate = governorates.get(governorate_code, "Unknown")
-    birth_date = f"{full_year:04d}-{month:02d}-{day:02d}"
+    birth_date = date(full_year, month, day).isoformat()
 
     return {
         'Birth Date': birth_date,

@@ -43,6 +43,9 @@ if st.session_state.current_tab == "Home":
             st.image(Image.open("d2.jpg"), use_container_width=True)
             st.markdown("---")
             st.markdown(" ## WORDS EXTRACTED : ")
+            if not birth:
+                st.warning("The national ID number could not be read correctly, so the birth date, "
+                           "governorate and gender are not available. Try a clearer photo.")
             st.write(f"First Name: {first_name}")
             st.write(f"Second Name: {second_name}")
             st.write(f"Full Name: {Full_name}")
