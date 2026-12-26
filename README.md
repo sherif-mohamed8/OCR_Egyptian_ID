@@ -152,7 +152,6 @@ Built together by:
 - **Sherif Mohamed**: [GitHub](https://github.com/sherif-mohamed8) · [LinkedIn](https://www.linkedin.com/in/sherif-mohamed8) · [Email](mailto:sherif.mohamed82004@gmail.com)
 - **Ahmed Noshy**: [GitHub](https://github.com/NASO7Y)
 
-The project was first published at [NASO7Y/OCR_Egyptian_ID](https://github.com/NASO7Y/OCR_Egyptian_ID).
 
 ## Acknowledgments
 
